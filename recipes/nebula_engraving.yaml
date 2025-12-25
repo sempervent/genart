@@ -1,0 +1,67 @@
+version: "1.0"
+name: "Nebula Engraving of a Hostile Heaven"
+seed: 909009
+
+output:
+  width: 1920
+  height: 1080
+  format: "png"
+  bg: "#000000"
+
+meta:
+  cosmicness: 0.92
+  entropy: 0.61
+  symmetry: 0.35
+  weirdness: 0.58
+  violence: 0.22
+  biologicalness: 0.34
+  rigidity: 0.18
+
+composite:
+  mode: "layered"
+  blend:
+    type: "layered"
+    layers:
+      - from: "nebula"
+        opacity: 1.0
+        composite: "over"
+      - from: "engrave"
+        opacity: 0.88
+        composite: "multiply"
+      - from: "stars"
+        opacity: 0.9
+        composite: "screen"
+
+compat:
+  policy: "warn"
+  autofix:
+    allow_field_adapters: true
+    allow_palette_coercion: true
+    allow_alpha_add: true
+    allow_default_fill: true
+
+sketches:
+  - id: "nebula"
+    sketch: "nebula"
+    config:
+      field_scale: 0.5
+      field_strength: 1.3
+      field_octaves: 5
+      palette: "deep_sea"
+      bloom_intensity: 0.55
+
+  - id: "engrave"
+    sketch: "flow_hatching"
+    meta:
+      rigidity: 0.25
+    config:
+      num_particles: 200
+      max_steps: 2000
+      particle_width: 0.8
+
+  - id: "stars"
+    sketch: "sdf_raymarch2d"
+    config:
+      num_shapes: 120
+      shape_scale: 0.1
+

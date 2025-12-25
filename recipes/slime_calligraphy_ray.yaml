@@ -1,0 +1,71 @@
+version: "1.0"
+name: "Slime Calligraphy on Raymarched Bone"
+seed: 424242
+
+output:
+  width: 1400
+  height: 1400
+  format: "png"
+  bg: "#07060a"
+
+meta:
+  biologicalness: 0.9
+  weirdness: 0.88
+  entropy: 0.55
+  symmetry: 0.42
+  violence: 0.12
+  rigidity: 0.33
+  cosmicness: 0.5
+
+composite:
+  mode: "interleaved"
+  blend:
+    type: "interleaved"
+    schedule:
+      - pass: "base_sdf"
+      - pass: "slime"
+      - pass: "calligraphy"
+      - pass: "slime"
+      - pass: "calligraphy"
+    composite: "over"
+
+  time:
+    frames: 1
+
+compat:
+  policy: "autofix"
+  autofix:
+    allow_field_adapters: true
+    allow_palette_coercion: true
+    allow_alpha_add: true
+    allow_default_fill: true
+
+sketches:
+  - id: "base_sdf"
+    sketch: "sdf_raymarch2d"
+    config:
+      num_shapes: 12
+      shape_scale: 0.2
+
+  - id: "slime"
+    sketch: "slime_on_sdf"
+    meta:
+      biologicalness: 0.95
+      entropy: 0.6
+    config:
+      num_agents: 9000
+      steps: 1000
+      deposit_amount: 0.22
+      decay_rate: 0.04
+
+  - id: "calligraphy"
+    sketch: "attractor_calligraphy"
+    meta:
+      weirdness: 0.9
+      symmetry: 0.48
+    config:
+      attractor_type: "clifford"
+      steps: 100000
+      stroke_width: 1.1
+      stroke_taper: 0.65
+

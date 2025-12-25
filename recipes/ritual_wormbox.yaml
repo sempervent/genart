@@ -1,0 +1,81 @@
+version: "1.0"
+name: "Ritual Wormbox Communion"
+seed: 73317331
+
+output:
+  width: 1536
+  height: 1536
+  format: "png"
+  bg: "#05040a"
+
+meta:
+  violence: 0.18
+  symmetry: 0.82
+  weirdness: 0.77
+  cosmicness: 0.66
+  biologicalness: 0.71
+  entropy: 0.38
+  rigidity: 0.46
+
+composite:
+  mode: "field_shared"
+  blend:
+    type: "layered"
+    layers:
+      - from: "ritual_base"
+        opacity: 1.0
+        composite: "over"
+      - from: "worm_consume"
+        opacity: 0.92
+        composite: "screen"
+      - from: "hatch_glow"
+        opacity: 0.55
+        composite: "add"
+
+  time:
+    frames: 1
+
+compat:
+  policy: "autofix"
+  autofix:
+    allow_field_adapters: true
+    allow_palette_coercion: true
+    allow_alpha_add: true
+    allow_default_fill: true
+
+sketches:
+  - id: "ritual_base"
+    sketch: "ritual_diagrams"
+    weight: 1.0
+    meta:
+      symmetry: 0.9
+      rigidity: 0.55
+    config:
+      num_shapes: 10
+      shape_scale: 0.15
+      radial_symmetry: true
+      fold_count: 12
+      bloom_intensity: 0.35
+
+  - id: "worm_consume"
+    sketch: "striped_worms_eating_boxes"
+    weight: 1.0
+    meta:
+      weirdness: 0.85
+      biologicalness: 0.8
+    config:
+      num_worms: 1400
+      grid_resolution: 28
+      max_steps: 2000
+      striping_frequency: 9.0
+
+  - id: "hatch_glow"
+    sketch: "flow_hatching"
+    weight: 0.7
+    meta:
+      symmetry: 0.72
+      cosmicness: 0.7
+    config:
+      num_particles: 200
+      max_steps: 2000
+
